@@ -36,14 +36,16 @@ struct ContentView: View {
                 }
             }
         } detail: {
-            if let person = selectedPerson {
-                PersonDetailView(person: person)
-            } else {
-                ContentUnavailableView("Chọn một người", systemImage: "person.fill", description: Text("Chọn một người từ danh sách để xem chi tiết."))
+            NavigationStack {
+                if let person = selectedPerson {
+                    PersonDetailView(person: person)
+                        .id(person.id) // Buộc SwiftUI tạo View mới khi đổi người, tránh dùng lại memory cũ
+                } else {
+                    ContentUnavailableView("Chọn một người", systemImage: "person.fill", description: Text("Chọn một người từ danh sách để xem chi tiết."))
+                }
             }
         }
         .sheet(isPresented: $showingAddSheet) {
-            // ✅ Không truyền modelContext — AddPersonView tự lấy từ Environment
             AddPersonView()
         }
     }
