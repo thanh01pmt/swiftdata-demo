@@ -31,6 +31,12 @@ struct ContentView: View {
             }
             .navigationTitle("Danh sách")
             .toolbar {
+                Button {
+                    DemoData.generate100People(in: modelContext)
+                } label: {
+                    Label("Tạo 100 mẫu", systemImage: "person.3.fill")
+                }
+                
                 Button("Thêm", systemImage: "plus") {
                     showingAddSheet = true
                 }
